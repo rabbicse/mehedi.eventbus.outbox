@@ -101,7 +101,8 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
 builder.Services.AddEventBus(bus => bus
     .AddInbox<AuditDbContext>()                 // add it first: it is the outermost filter
     .AddHandler<CustomerRegistered, RecordAuditEntry>()
-    .AddKafkaConsumer(builder.Configuration.GetSection("Kafka:Consumer")));
+    .AddKafka(builder.Configuration.GetSection("Kafka"))
+    .AddKafkaConsumer(c => { c.GroupId = "audit"; c.Topics = ["kyc.customers"]; }));
 ```
 
 For each message the inbox filter opens a transaction (through the provider's execution strategy), runs the handlers,

@@ -1,0 +1,33 @@
+name: Publish to NuGet
+
+# Push a tag such as v1.0.0 to publish that version.
+on:
+  push:
+    tags: [ 'v*.*.*' ]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write   # OIDC token for NuGet trusted publishing
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - run: dotnet test --configuration Release
+
+      - name: Pack
+        run: dotnet pack src/Mehedi.EventBus.Outbox/Mehedi.EventBus.Outbox.csproj --configuration Release -o ./artifacts -p:Version=${GITHUB_REF_NAME#v}
+
+      - name: NuGet login (OIDC)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: rabbicse
+
+      - name: Push
+        run: dotnet nuget push ./artifacts/*.nupkg --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
