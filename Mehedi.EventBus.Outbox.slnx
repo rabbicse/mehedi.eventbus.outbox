@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Mehedi.EventBus.Outbox/Mehedi.EventBus.Outbox.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Mehedi.EventBus.Outbox.Tests/Mehedi.EventBus.Outbox.Tests.csproj" />
+  </Folder>
+</Solution>
