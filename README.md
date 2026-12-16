@@ -1,6 +1,6 @@
 # Mehedi.EventBus.Outbox
 
-![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)
+![.NET 8 | 10](https://img.shields.io/badge/.NET-8%20%7C%2010-512BD4?logo=dotnet)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
 
 A **transactional outbox and idempotent inbox** for [Mehedi.EventBus](https://github.com/rabbicse/mehedi.eventbus.abstractions)
@@ -18,6 +18,10 @@ on PostgreSQL 19 and SQLite.
 ```bash
 dotnet add package Mehedi.EventBus.Outbox
 ```
+
+Supports **.NET 8 with EF Core 8** and **.NET 10 with EF Core 10** (from 1.1.0), on
+[Mehedi.EventBus.Abstractions](https://www.nuget.org/packages/Mehedi.EventBus.Abstractions) 3.2. NuGet picks the
+matching build, so a .NET 8 app stays on EF Core 8 and the 8.0 `Microsoft.Extensions.*` packages.
 
 ## Outbox: publish with your transaction
 
@@ -122,7 +126,7 @@ captured when the event was staged, so a trace runs from the request through the
 ## Testing
 
 ```bash
-dotnet test                                                    # all, Testcontainers needs Docker
+dotnet test                                                    # all, on .NET 8 and .NET 10; Testcontainers needs Docker
 dotnet test -- --filter-not-trait "Category=Integration"       # SQLite only, no Docker
 ```
 

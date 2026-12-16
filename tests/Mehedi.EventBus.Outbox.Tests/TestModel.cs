@@ -26,7 +26,7 @@ public sealed class ShopDbContext(DbContextOptions<ShopDbContext> options) : DbC
 /// <summary>A producer that records what it sent and can be told to fail.</summary>
 public sealed class FakeProducer : IEventProducer
 {
-    private readonly Lock _gate = new();
+    private readonly object _gate = new(); // not System.Threading.Lock: the tests also run on .NET 8
 
     public List<OutgoingMessage> Sent { get; } = [];
 
