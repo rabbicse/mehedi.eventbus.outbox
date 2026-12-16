@@ -5,7 +5,7 @@
   </PropertyGroup>
 
   <ItemGroup Label="Library">
-    <PackageVersion Include="Mehedi.EventBus.Abstractions" Version="3.0.0" />
+    <PackageVersion Include="Mehedi.EventBus.Abstractions" Version="3.1.0" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.Options.DataAnnotations" Version="10.0.16" />
